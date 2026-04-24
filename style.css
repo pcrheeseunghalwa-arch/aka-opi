@@ -1,0 +1,139 @@
+:root {
+    --gold: #b2935b;
+    --dark: #121212;
+    --text: #333333;
+    --white: #ffffff;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background-color: var(--dark);
+    font-family: 'Montserrat', sans-serif;
+    color: var(--white);
+    overflow-x: hidden; /* Scroll hanya ke bawah, bukan ke samping */
+    line-height: 1.6;
+}
+
+/* Dekorasi Floral */
+.f-item {
+    position: fixed;
+    width: 120px; /* Diperkecil untuk HP */
+    z-index: 1000;
+    pointer-events: none;
+    transition: 1s ease;
+}
+.tl { top: -10px; left: -10px; }
+.tr { top: -10px; right: -10px; transform: scaleX(-1); }
+
+/* Gatekeeper / Cover */
+#gatekeeper {
+    position: fixed; 
+    inset: 0; 
+    z-index: 9999;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)), url('sampul.jpg.jpg') center/cover;
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
+    transition: 1.5s cubic-bezier(0.7, 0, 0.3, 1);
+    padding: 20px;
+}
+.gate-content { text-align: center; width: 100%; }
+.gate-content h1 { 
+    font-family: 'Playfair Display', serif; 
+    font-size: 2.8rem; 
+    color: var(--gold); 
+    margin: 15px 0; 
+}
+.btn-open {
+    padding: 12px 35px; 
+    border: 1px solid var(--gold); 
+    background: transparent;
+    color: var(--gold); 
+    cursor: pointer; 
+    letter-spacing: 2px; 
+    text-transform: uppercase;
+}
+
+/* Hero Section */
+.hero {
+    height: 100vh; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
+    background: linear-gradient(rgba(18,18,18,0.2), var(--dark)), url('hero.jpg') center/cover;
+    text-align: center;
+}
+.main-title { 
+    font-family: 'Playfair Display', serif; 
+    font-size: 3rem; 
+    color: var(--gold); 
+}
+
+/* Couple Section */
+.foto-wrap {
+    width: 150px; 
+    height: 220px; 
+    margin: 0 auto 20px;
+    border-radius: 100px 100px 0 0;
+    border: 2px solid var(--gold); 
+    padding: 5px;
+}
+.foto-img {
+    width: 100%; height: 100%; 
+    border-radius: 95px 95px 0 0;
+    background-size: cover; 
+    background-position: center;
+}
+
+/* White Card */
+.white-card {
+    background: var(--white); 
+    color: var(--text);
+    padding: 40px 20px; 
+    max-width: 90%; 
+    margin: 0 auto;
+    border-radius: 15px; 
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+/* Countdown */
+#countdown {
+    display: flex; 
+    justify-content: center; 
+    gap: 10px; 
+    flex-wrap: wrap; 
+    margin: 20px 0;
+}
+.time-box {
+    background: rgba(178, 147, 91, 0.1);
+    border: 1px solid var(--gold);
+    padding: 10px;
+    border-radius: 10px;
+    min-width: 70px;
+}
+
+/* Efek Partikel (Dipindahkan ke background paling belakang) */
+body::after {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image: radial-gradient(circle, var(--gold) 1px, transparent 1px);
+    background-size: 50px 50px;
+    opacity: 0.1;
+    z-index: -1; /* Di bawah semua konten */
+    pointer-events: none;
+}
+
+/* Responsivitas HP */
+@media (max-width: 600px) {
+    .gate-content h1 { font-size: 2.2rem; }
+    .main-title { font-size: 2.5rem; }
+    .event-grid { 
+        display: flex; 
+        flex-direction: column; 
+        gap: 15px; 
+    }
+    .v-line { width: 50px; height: 1px; background: #ddd; margin: 0 auto; }
+    section { padding: 50px 15px; }
+}

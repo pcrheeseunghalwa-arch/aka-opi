@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Wedding of Raka & Sofia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body style="overflow: hidden;"> <audio id="myAudio" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="music-control" onclick="toggleMusic()" style="position: fixed; bottom: 20px; right: 20px; z-index: 1000; background: var(--gold); width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.3);">🎵</div>
+
+    <div class="floral-wrap">
+        <img src="https://undangandigital.org/wp-content/uploads/2022/08/flower-top-left.png" class="f-item tl">
+        <img src="https://undangandigital.org/wp-content/uploads/2022/08/flower-top-right.png" class="f-item tr">
+    </div>
+
+    <div id="gatekeeper">
+        <div class="gate-content">
+            <p style="letter-spacing: 3px; font-size: 0.9rem;">THE WEDDING OF</p>
+            <h1>Raka & Sofia</h1>
+            <div class="guest-box">
+                <p>Kepada Bapak/Ibu/Saudara/i:</p>
+                <h3 id="guest-name" style="color: var(--gold); margin-top: 10px;">Tamu Undangan</h3>
+            </div>
+            <button class="btn-open" onclick="openInvitation()">Buka Undangan</button>
+        </div>
+    </div>
+
+    <div id="main-content">
+        <header class="hero">
+            <div class="hero-content reveal">
+                <p style="letter-spacing: 5px;">THE WEDDING OF</p>
+                <h1 class="main-title">Raka & Sofia</h1>
+                <p style="letter-spacing: 2px;">06 . 05 . 2026</p>
+            </div>
+        </header>
+
+        <section class="countdown-section reveal">
+            <h2 class="title-gold">Menuju Hari Bahagia</h2>
+            <div id="countdown">
+                <div class="time-box"><span id="days">00</span><p>Hari</p></div>
+                <div class="time-box"><span id="hours">00</span><p>Jam</p></div>
+                <div class="time-box"><span id="minutes">00</span><p>Menit</p></div>
+                <div class="time-box"><span id="seconds">00</span><p>Detik</p></div>
+            </div>
+        </section>
+
+        <section class="couple reveal">
+            <div class="mempelai">
+                <div class="foto-wrap">
+                    <div class="foto-img" style="background-image: url('foto1.jpg.jpeg');"></div>
+                </div>
+                <h2>Raka Rafliadi</h2>
+                <p>Putra dari Bapak Atang Ridwan <br>& Ibu Siti Nurnengsih</p>
+            </div>
+            
+            <div class="ampersand">&</div>
+
+            <div class="mempelai">
+                <div class="foto-wrap">
+                    <div class="foto-img" style="background-image: url('foto2.jpg.jpeg');"></div>
+                </div>
+                <h2>Sofia Yulianti</h2>
+                <p>Putri dari Bapak Alm. Lutfi <br>& Ibu Siti Solihat</p>
+            </div>
+        </section>
+
+        <section class="event-section reveal">
+            <div class="white-card">
+                <h2 class="title-gold">Waktu & Tempat</h2>
+                <div class="event-grid">
+                    <div class="event-box">
+                        <h3 style="color: var(--gold);">Akad Nikah</h3>
+                        <p>10.00 - SELESAI</p>
+                    </div>
+                    <div class="v-line"></div>
+                    <div class="event-box">
+                        <h3 style="color: var(--gold);">Resepsi</h3>
+                        <p>11.00 - 14.00 WIB</p>
+                    </div>
+                </div>
+                <div class="loc-detail">
+                    <p><strong>Masjid Al Khairiyah</strong></p>
+                    <p>Bogor, Jawa Barat</p>
+                </div>
+                <a href="https://maps.google.com" class="btn-maps" target="_blank">Buka Google Maps</a>
+            </div>
+        </section>
+
+        <section class="gallery-section reveal">
+            <h2 class="title-gold">Gallery Momen</h2>
+            <div class="grid-gallery">
+                <div class="grid-item" style="background-image: url('foto1.jpg.jpeg');"></div>
+                <div class="grid-item" style="background-image: url('foto2.jpg.jpeg');"></div>
+                <div class="grid-item" style="background-image: url('foto3.jpg.jpeg');"></div>
+            </div>
+        </section>
+
+        <section class="rsvp-section reveal">
+            <div class="white-card">
+                <h2 class="title-gold">Konfirmasi Kehadiran</h2>
+                <form class="rsvp-form">
+                    <input type="text" placeholder="Nama Lengkap" required>
+                    <select required>
+                        <option value="" disabled selected>Apakah Anda akan hadir?</option>
+                        <option value="hadir">Hadir</option>
+                        <option value="tidak">Tidak Hadir</option>
+                    </select>
+                    <textarea placeholder="Ucapan & Doa Restu" rows="4"></textarea>
+                    <button type="submit" class="btn-maps" style="border: none; width: 100%; cursor: pointer;">Kirim Konfirmasi</button>
+                </form>
+            </div>
+        </section>
+
+        <footer>
+            <p>Raka & Sofia Wedding © 2026</p>
+            <p style="font-size: 0.6rem; margin-top: 5px; opacity: 0.5;">Dibuat dengan ❤️</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
